@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1D1A1B">
+<title>Europa — Jupiter Wines</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="letters.js"></script>
+<script defer src="bottle.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body>
+<main>
+<section class="hero" id="home">
+ <header>
+  <a class="type brand" href="#home">Jupiter</a>
+  <nav aria-label="Main">
+   <button class="type" data-shop>Shop now</button>
+   <a class="type" href="#story">Our story</a>
+   <button class="type" data-panel="find">Find us</button>
+   <button class="type" data-panel="blog">Blog</button>
+  </nav>
+  <button class="pill cart" data-panel="cart"><span class="type">Cart</span><small hidden></small></button>
+ </header>
+ <div class="title">
+  <h1 class="type">Europa</h1>
+  <img class="rock basalt" src="assets/basalt.png" alt="">
+  <div class="seal" aria-label="New from Jupiter">
+   <div><span>JUPITER<br>WINES</span><strong data-spacing="19" class="type">NEW</strong><span>ICE WINE<br>EUROPA</span></div>
+  </div>
+ </div>
+ <p class="intro">Europa is a sweet ice wine perfect to end your<br> dinners with. Like a dessert in a bottle, Europa is<br> best served chilled - like the icy moon.</p>
+ <button data-shop class="pill order"><span class="type">Order now</span></button>
+</section>
+<div class="product" aria-hidden="true">
+ <canvas id="wine" width="1600" height="456"></canvas>
+</div>
+<div class="storyline">
+ <section class="chapter bubbly" id="story">
+  <h2 class="outline"><span class="type">Yup, it's</span><span class="type">Gonna</span><span class="type">Be gassy.</span></h2>
+  <div class="pitch"><span class="tag">Sparkling</span><h3><span class="type">Bubbly</span><span class="type">Goodness</span></h3>
+   <button data-shop class="pill order"><span class="type">Order now</span></button></div>
+  <p class="caption">Flat doesn’t exist in our universe. Our<br> sparkling wines are lively and<br> effervescent for a long-lasting ‘aah...’.</p>
+  <img class="photo" src="assets/coupe.png" alt="Rosé in a coupe on a satin tablecloth">
+  <img class="rock meteor" src="assets/meteor.png" alt=""><img class="rock mini" src="assets/moon.png" alt=""><img class="rock moon" src="assets/moon.png" alt="">
+ </section>
+ <section class="chapter cosmic" id="flavours">
+  <img class="rock shard" src="assets/shard.png" alt="">
+  <h2 class="outline"><span class="type">Made on</span><span class="type">Earth.</span><span class="type">Tastes like</span><span class="type">Heaven.</span></h2>
+  <div class="pitch"><span class="tag">Taste</span><h3><span class="type">Cosmic</span><span class="type">Flavours</span></h3>
+   <button data-shop class="pill order"><span class="type">Order now</span></button></div>
+  <div class="ocean"><img class="rock shard" src="assets/shard.png" alt=""></div>
+  <img class="rock moon" src="assets/moon.png" alt=""><img class="rock mini" src="assets/meteor.png" alt="">
+  <div class="notes">
+   <article><h4 class="type">Made naturally</h4><p>Made from frozen grapes in the middle<br>of January from a family-owned farm<br>in Austria.</p></article>
+   <article><h4 class="type">Sweet and fragrant</h4><p>Europa has hints of honey and vanilla<br>balanced with notes of citrus.</p></article>
+   <article><h4 class="type">Dry and refreshing</h4><p>Europa brightens the palate and goes<br>down easy after a rich, hearty meal.</p></article>
+  </div>
+ </section>
+ <section class="chapter vibes" id="vibes">
+  <h2 class="outline"><span class="type">Not your</span><span class="type">Average</span><span class="type">Moon juice</span></h2>
+  <div class="pitch"><span class="tag">Enjoy</span><h3><span class="type">All good</span><span class="type">Vibes</span></h3>
+  <button data-shop class="pill order"><span class="type">Order now</span></button></div>
+ </section>
+</div>
+<img class="last" src="assets/last.png" alt="">
+</main>
+<dialog aria-labelledby="panel-title">
+ <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+ <h2 id="panel-title"></h2>
+ <div id="detail"></div>
+</dialog>
+</body>
+</html>

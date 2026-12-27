@@ -56,7 +56,25 @@ function gradient(stops,start=1,end=125,x=false){
  return g;
 }
 const limit=t=>Math.max(0,Math.min(1,t));
+// Live viewport-space boxes of the bottle cap (design-space centre 418.5,63)
+// and the bottle's centre of gravity (centre of the 444 x 126 glass).
+const capBox={x:0,y:0,rx:0,ry:0};
+window.bottleCap=capBox;
+const gravityBox={x:0,y:0,rx:0,ry:0};
+window.bottleGravity=gravityBox;
+function measureCap(){
+ const r=wine.getBoundingClientRect(),sx=r.width/444,sy=r.height/126;
+ capBox.x=r.left+418.5*sx;
+ capBox.y=r.top+63*sy;
+ capBox.rx=23.5*sx;
+ capBox.ry=23*sy;
+ gravityBox.x=r.left+r.width/2;
+ gravityBox.y=r.top+r.height/2;
+ gravityBox.rx=r.width/2;
+ gravityBox.ry=r.height/2;
+}
 function paintGlass(progress,angle){
+ measureCap();
  const c=ctx;
  c.setTransform(wine.width/444,0,0,wine.height/126,0,0);
  c.clearRect(0,0,444,126);

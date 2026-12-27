@@ -29,10 +29,13 @@ nav .type:hover,.brand:hover{color:var(--text);transform:translateY(-2px)}
 .cart small{position:absolute;right:10%;font:600 1vw Arial}
 .title{position:absolute;width:89.45%;height:31.15vw;left:5.25%;top:50.75%;transform:translateY(-50%);color:var(--text)}
 h1{filter:drop-shadow(0 .5vw .6vw var(--bg))}
-.rock,.last{position:absolute;pointer-events:none;user-select:none}
-.rock{will-change:transform}
-.basalt{left:49.35%;top:-.6%;width:15.7%;height:32.6%;clip-path:polygon(0 25%,6% 11%,15% 3%,24% 0,78% 0,89% 7%,97% 25%,100% 49%,95% 62%,76% 100%,65% 93%,47% 87%,38% 67%,18% 52%);filter:grayscale(1) contrast(1.05)}
-.seal{--star:polygon(50% 0,57% 12%,72% 5%,73% 19%,89% 17%,86% 32%,100% 38%,90% 49%,100% 60%,86% 66%,90% 81%,74% 80%,72% 96%,57% 89%,50% 100%,42% 89%,28% 96%,26% 81%,10% 82%,14% 67%,0 60%,10% 50%,0 38%,14% 32%,10% 17%,26% 19%,28% 5%,42% 12%);clip-path:var(--star);position:absolute;top:-9%;left:81.4%;width:11.6%;aspect-ratio:1;background:var(--text);display:grid;place-items:center}
+.rock,.last{position:absolute;pointer-events:none;user-select:none;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 .55vw .85vw rgba(0,0,0,.55)) drop-shadow(0 .1vw .18vw rgba(0,0,0,.5))}
+.rock img,.last img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.basalt{left:49.35%;top:-.6%;width:15.7%;height:32.6%}
+.basalt>img{height:100%;object-fit:contain}
+.stone-rim{position:absolute;inset:0;height:100%!important;object-fit:contain;opacity:0;mix-blend-mode:screen;will-change:opacity}
+.seal{--star:polygon(50% 0,57% 12%,72% 5%,73% 19%,89% 17%,86% 32%,100% 38%,90% 49%,100% 60%,86% 66%,90% 81%,74% 80%,72% 96%,57% 89%,50% 100%,42% 89%,28% 96%,26% 81%,10% 82%,14% 67%,0 60%,10% 50%,0 38%,14% 32%,10% 17%,26% 19%,28% 5%,42% 12%);clip-path:var(--star);position:absolute;top:-9%;left:81.4%;width:11.6%;aspect-ratio:1;background:var(--text);display:grid;place-items:center;transform-origin:50% 50%;will-change:transform;animation:seal-spin 20s linear infinite}
+@keyframes seal-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .seal div{background:var(--bg);width:97%;height:97%;clip-path:var(--star);display:flex;align-items:center;justify-content:center;flex-flow:column;gap:.55vw}
 .seal strong{height:2.14vw;width:4.74vw}
 .seal span{font:700 .47vw/1.2 Arial;text-align:center;letter-spacing:.07vw}
@@ -57,10 +60,10 @@ canvas{display:block;width:100%;position:relative}
 .tag{display:grid;place-items:center;width:5.35vw;height:1.85vw;text-transform:uppercase;color:var(--text);background:var(--bg);border:1px solid;border-radius:2vw;font:bold .74vw Arial;letter-spacing:-.01vw}
 .caption{top:46.8vw;left:4.5%;font-size:2.23vw;line-height:1.07;letter-spacing:-.07vw;text-shadow:0 1px .3vw var(--bg)}
 .photo{top:41.4vw;left:59.4vw;width:29.65vw;height:39vw;object-fit:cover;border-radius:2.6vw}
-.meteor{width:10vw;left:63%;top:36.7vw;clip-path:polygon(2% 31%,43% 4%,65% 9%,96% 41%,89% 72%,61% 88%,35% 99%,19% 80%)}
-.mini,.moon{width:6.3vw;left:84%;top:29.8vw;clip-path:polygon(15% 29%,50% 5%,75% 19%,94% 54%,77% 87%,33% 94%,7% 67%)}
+.meteor{width:10vw;left:63%;top:36.7vw}
+.mini,.moon{width:6.3vw;left:84%;top:29.8vw}
 .mini{width:4vw;left:76%;top:33vw}
-.shard{width:8vw;top:-1vw;left:3%;clip-path:polygon(3% 60%,60% 2%,88% 10%,98% 57%,69% 79%,38% 76%,9% 98%);z-index:1}
+.shard{width:8vw;top:-1vw;left:3%;z-index:1}
 .cosmic{height:78vw}
 .cosmic .outline{top:0}
 .cosmic .pitch{top:24vw}
@@ -142,7 +145,7 @@ dialog a{color:var(--text)}
  .vibes .outline{top:6vw}
  .last{width:30vw}
 }
-@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}.seal{animation:none!important}}
 /* Keep the last order control within the viewport at the end of the scroll. */
 @media(min-aspect-ratio:901/1000){
  .vibes{height:max(61.5vw,100svh)}
